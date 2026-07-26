@@ -80,12 +80,20 @@ async function auditPage() {
             body: JSON.stringify({ url: url })
         });
 
-        const data = await response.json();
-
-        // Handle backend exceptions
+        // Check if the response is not OK first
         if (!response.ok) {
-            throw new Error(data.detail || "Failed to audit the webpage.");
+            let errorMsg = "Failed to audit the webpage.";
+            try {
+                const errData = await response.json();
+                errorMsg = errData.detail || errorMsg;
+            } catch {
+                errorMsg = `Server error (${response.status}): Failed to retrieve audit report.`;
+            }
+            throw new Error(errorMsg);
         }
+
+        // Now safe to parse JSON
+        const data = await response.json();
 
         // Display dashboard results
         displayResults(data);
