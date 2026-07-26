@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Page Pulse - Sleek Website Auditor</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Ambient Background Blobs -->
+    <div class="bg-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <div class="page">
+
+        <!-- Navigation -->
+        <header class="navbar">
+            <div class="logo">
+                <span class="logo-icon">◉</span>
+                Page Pulse
+            </div>
+            <div class="nav-label">
+                Professional Web Auditor
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-container">
+
+            <!-- Hero Section -->
+            <section class="hero">
+                <div class="badge">
+                    ⚡ Instant Glassmorphic Audit
+                </div>
+                <h1>
+                    Audit any webpage<br>
+                    <span>in seconds.</span>
+                </h1>
+                <p>
+                    Evaluate SEO performance, heading structures, link health, and image accessibility with a premium diagnostics report.
+                </p>
+            </section>
+
+            <!-- URL Input -->
+            <section class="audit-box">
+                <label for="urlInput">
+                    Enter website URL
+                </label>
+                <div class="input-row">
+                    <input
+                        type="url"
+                        id="urlInput"
+                        placeholder="https://example.com"
+                        autocomplete="url"
+                    >
+                    <button
+                        id="auditButton"
+                        onclick="auditPage()"
+                    >
+                        <span id="buttonText">Audit Page</span>
+                        <span id="loader" class="loader hidden"></span>
+                    </button>
+                </div>
+                <p id="errorMessage" class="error-message hidden"></p>
+            </section>
+
+            <!-- Audit Results Dashboard -->
+            <section id="resultsSection" class="results-section hidden">
+                
+                <!-- Main Header and Status -->
+                <div class="results-header">
+                    <div>
+                        <p class="section-label">AUDIT DIAGNOSTICS</p>
+                        <h2>Report Dashboard</h2>
+                    </div>
+                    <div id="statusBadge" class="status-badge">
+                        HTTP 200
+                    </div>
+                </div>
+
+                <!-- Audited URL Panel -->
+                <div class="audited-url">
+                    <span>Analyzed Target URL</span>
+                    <a
+                        id="resultUrl"
+                        href="#"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        -
+                    </a>
+                </div>
+
+                <!-- Top Diagnostic Header (Score Gauge + Summary Indicators) -->
+                <div class="diagnostics-summary-row">
+                    <!-- Circular Score Gauge -->
+                    <div class="seo-gauge-wrapper">
+                        <svg class="seo-gauge" viewBox="0 0 100 100">
+                            <circle class="gauge-bg" cx="50" cy="50" r="40" />
+                            <circle id="gaugeFill" class="gauge-fill" cx="50" cy="50" r="40" />
+                        </svg>
+                        <div class="gauge-content">
+                            <span id="seoScoreVal">0</span>
+                            <span class="gauge-label">SEO SCORE</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Quick Stats Card -->
+                    <div class="summary-card">
+                        <h3>Key Audit Statistics</h3>
+                        <div class="summary-stats-grid">
+                            <div class="summary-stat-item">
+                                <span class="stat-label">Response Time</span>
+                                <strong id="responseTime" class="stat-val">-</strong>
+                            </div>
+                            <div class="summary-stat-item">
+                                <span class="stat-label">Word Count</span>
+                                <strong id="summaryWordCount" class="stat-val">-</strong>
+                            </div>
+                            <div class="summary-stat-item">
+                                <span class="stat-label">H1 Header Status</span>
+                                <strong id="summaryH1" class="stat-val">-</strong>
+                            </div>
+                            <div class="summary-stat-item">
+                                <span class="stat-label">Missing Image Alts</span>
+                                <strong id="summaryAlt" class="stat-val">-</strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Navigation Tabs -->
+                <div class="tabs-container">
+                    <button class="tab-btn active" data-tab="overview">Overview</button>
+                    <button class="tab-btn" data-tab="headings">Heading Outline</button>
+                    <button class="tab-btn" data-tab="links">Links Auditor</button>
+                    <button class="tab-btn" data-tab="media">Media Checklist</button>
+                </div>
+
+                <!-- TAB PANELS -->
+
+                <!-- Panel 1: Overview -->
+                <div id="panel-overview" class="tab-panel active">
+                    <div class="metrics-grid">
+                        
+                        <!-- Page Title Card -->
+                        <div class="metric-card wide-card">
+                            <div class="card-top">
+                                <div class="metric-icon">T</div>
+                                <div class="metric-title-group">
+                                    <span>Page Title</span>
+                                    <h4 id="pageTitleText">-</h4>
+                                </div>
+                            </div>
+                            <div class="card-bottom">
+                                <span id="titleTagBadge" class="info-badge">Length: - characters</span>
+                                <p id="titleTagAnalysis" class="analysis-text">-</p>
+                            </div>
+                        </div>
+
+                        <!-- Meta Description Card -->
+                        <div class="metric-card wide-card">
+                            <div class="card-top">
+                                <div class="metric-icon">M</div>
+                                <div class="metric-title-group">
+                                    <span>Meta Description</span>
+                                    <h4 id="metaDescText">-</h4>
+                                </div>
+                            </div>
+                            <div class="card-bottom">
+                                <span id="metaDescBadge" class="info-badge">Length: - characters</span>
+                                <p id="metaDescAnalysis" class="analysis-text">-</p>
+                            </div>
+                        </div>
+
+                        <!-- Word Count Card -->
+                        <div class="metric-card">
+                            <div class="card-top">
+                                <div class="metric-icon">W</div>
+                                <div class="metric-title-group">
+                                    <span>Word Count</span>
+                                    <h4 id="wordCountText">-</h4>
+                                </div>
+                            </div>
+                            <div class="card-bottom">
+                                <span id="wordCountBadge" class="info-badge">Status</span>
+                                <p id="wordCountAnalysis" class="analysis-text">-</p>
+                            </div>
+                        </div>
+
+                        <!-- H1 Structure Card -->
+                        <div class="metric-card">
+                            <div class="card-top">
+                                <div class="metric-icon">#</div>
+                                <div class="metric-title-group">
+                                    <span>H1 Count</span>
+                                    <h4 id="h1CountText">-</h4>
+                                </div>
+                            </div>
+                            <div class="card-bottom">
+                                <span id="h1CountBadge" class="info-badge">Status</span>
+                                <p id="h1CountAnalysis" class="analysis-text">-</p>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Panel 2: Heading Outline -->
+                <div id="panel-headings" class="tab-panel">
+                    <div class="headings-container">
+                        <h3>Heading Tag Outline Hierarchy</h3>
+                        <p class="panel-subtitle">Review the visual hierarchy ($H_1$ through $H_6$) of heading tags parsed sequentially.</p>
+                        <div id="headingsOutlineTree" class="headings-tree">
+                            <!-- Dynamically filled headings outline -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Panel 3: Links Auditor -->
+                <div id="panel-links" class="tab-panel">
+                    <div class="links-container">
+                        <h3>Links Audit Summary</h3>
+                        <div class="links-summary-cards">
+                            <div class="link-sum-card">
+                                <span class="label">Total Links</span>
+                                <strong id="totalLinks">-</strong>
+                            </div>
+                            <div class="link-sum-card internal">
+                                <span class="label">Internal Links</span>
+                                <strong id="internalLinks">-</strong>
+                            </div>
+                            <div class="link-sum-card external">
+                                <span class="label">External Links</span>
+                                <strong id="externalLinks">-</strong>
+                            </div>
+                        </div>
+
+                        <div class="filter-row">
+                            <input type="text" id="linksSearchInput" placeholder="Search links by URL or anchor text...">
+                            <select id="linksTypeFilter">
+                                <option value="all">All Links</option>
+                                <option value="internal">Internal Links</option>
+                                <option value="external">External Links</option>
+                            </select>
+                        </div>
+
+                        <div class="table-wrapper">
+                            <table class="links-table">
+                                <thead>
+                                    <tr>
+                                        <th>Anchor Text</th>
+                                        <th>Resolved Link Destination</th>
+                                        <th style="width: 120px;">Type</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="linksTableBody">
+                                    <!-- Dynamically filled links -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Panel 4: Media Checklist -->
+                <div id="panel-media" class="tab-panel">
+                    <div class="media-container">
+                        <h3>Image Alt Attribute Compliance</h3>
+                        <p class="panel-subtitle">Every image requires a meaningful `alt` attribute to ensure search visibility and digital accessibility.</p>
+                        
+                        <div class="media-filters">
+                            <button class="filter-chip active" data-filter="all">All Images (<span id="totalImagesCount">0</span>)</button>
+                            <button class="filter-chip alert" data-filter="missing">Missing Alt Text (<span id="missingAltCount">0</span>)</button>
+                            <button class="filter-chip success" data-filter="good">Alt Text Present (<span id="goodAltCount">0</span>)</button>
+                        </div>
+
+                        <div id="imagesChecklistGrid" class="images-checklist-grid">
+                            <!-- Dynamically filled images -->
+                        </div>
+                    </div>
+                </div>
+
+            </section>
+
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>
+                <a href="https://digitalheroesco.com" target="_blank" rel="noopener noreferrer">
+                    Built for Digital Heroes Training Task
+                </a>
+            </p>
+        </footer>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
