@@ -1,10 +1,13 @@
+// If deploying frontend and backend separately, paste your live backend API URL here (e.g. "https://page-pulse-api.onrender.com")
+const PRODUCTION_API_URL = "";
+
 const API_URL = (
     window.location.hostname === "localhost" ||
     window.location.hostname === "127.0.0.1" ||
     window.location.protocol === "file:"
 ) ? (
     window.location.port === "8000" ? window.location.origin : "http://127.0.0.1:8000"
-) : window.location.origin;
+) : (PRODUCTION_API_URL || window.location.origin);
 
 // State management for filtering
 let allLinks = [];
